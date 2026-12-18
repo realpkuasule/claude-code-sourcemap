@@ -1,48 +1,13 @@
-# claude-code-sourcemap
+<h1>Claude Code 2.1.88 源码映射存档</h1>
+<p>源码映射可以把打包后的代码位置对应到构建前的文件。这里同时保留了发布包和还原结果。</p>
 
-[![linux.do](https://img.shields.io/badge/linux.do-huo0-blue?logo=linux&logoColor=white)](https://linux.do)
+<h2>查找一段发布代码的来源</h2>
+<ol>
+  <li>确认要查的版本是 2.1.88。</li>
+  <li>在还原目录中按模块名查找文件。</li>
+  <li>用提取脚本核对文件来自哪份映射。</li>
+</ol>
 
-> [!WARNING]
-> This repository is **unofficial** and is reconstructed from the public npm package and source map analysis, **for research purposes only**.
-> It does **not** represent the original internal development repository structure.
->
-> 本仓库为**非官方**整理版，基于公开 npm 发布包与 source map 分析还原，**仅供研究使用**。
-> **不代表**官方原始内部开发仓库结构。
-> 一切基于L站"飘然与我同"的情报提供
+<p>映射只包含打包时记录的信息，无法恢复完整的开发历史。</p>
 
-## 概述
-
-本仓库通过 npm 发布包（`@anthropic-ai/claude-code`）内附带的 source map（`cli.js.map`）还原的 TypeScript 源码，版本为 `2.1.88`。
-
-## 来源
-
-- npm 包：[@anthropic-ai/claude-code](https://www.npmjs.com/package/@anthropic-ai/claude-code)
-- 还原版本：`2.1.88`
-- 还原文件数：**4756 个**（含 1884 个 `.ts`/`.tsx` 源文件）
-- 还原方式：提取 `cli.js.map` 中的 `sourcesContent` 字段
-
-## 目录结构
-
-```
-restored-src/src/
-├── main.tsx              # CLI 入口
-├── tools/                # 工具实现（Bash、FileEdit、Grep、MCP 等 30+ 个）
-├── commands/             # 命令实现（commit、review、config 等 40+ 个）
-├── services/             # API、MCP、分析等服务
-├── utils/                # 工具函数（git、model、auth、env 等）
-├── context/              # React Context
-├── coordinator/          # 多 Agent 协调模式
-├── assistant/            # 助手模式（KAIROS）
-├── buddy/                # AI 伴侣 UI
-├── remote/               # 远程会话
-├── plugins/              # 插件系统
-├── skills/               # 技能系统
-├── voice/                # 语音交互
-└── vim/                  # Vim 模式
-```
-
-## 声明
-
-- 源码版权归 [Anthropic](https://www.anthropic.com) 所有
-- 本仓库仅用于技术研究与学习，请勿用于商业用途
-- 如有侵权，请联系删除
+<p><a href="package/">发布包</a> · <a href="restored-src/">还原文件</a> · <a href="extract-sources.js">提取脚本</a> · <a href="https://github.com/ChinaSiro/claude-code-sourcemap">上游仓库 ChinaSiro/claude-code-sourcemap</a> · <a href="https://github.com/realpkuasule/claude-code-sourcemap/blob/a8a678cb6244e6770e1e421767ff0987a1d95549/README.md">原版说明（含更多细节）</a></p>
